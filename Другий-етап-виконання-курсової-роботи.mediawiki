@@ -36,21 +36,14 @@ HTML впроваджує засоби для:
 
 Структура HTML-файлу:
 
-<html>
-
-<head>
-
-<title>Any Title</title>
-
-</head>
-
-<body>
-
-<p>This is HTML document</p>
-
-</body>
-
-</html>
+ <html>
+    <head>
+       <title>Any Title</title>
+    </head>
+    <body>
+       <p>This is HTML document</p>
+    </body>
+ </html>
 
 Тег HTML - інформація, що в ньому міститься, є розміткою HTML.
 
