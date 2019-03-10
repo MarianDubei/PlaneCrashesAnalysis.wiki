@@ -93,8 +93,12 @@ pandas - програмна бібліотека, написана для мов
 :* Ієрархічне індексування осей для роботи з даними високої вимірності в структурі даних нижчої вимірності.
 :* Функціональність для часових рядів: породження діапазонів дат та перетворення частоти, статистики рухливого вікна, лінійні регресії рухливого вікна, зсування дат та запізнювання.
 Цю бібліотеку сильно оптимізовано за продуктивністю, критичні ланцюжки коду написано мовами Cython та C.
-=== grequests ===
-grequests – асинхронна обгортка над Python-бібліотекою requests. Grequests створена тим же ж автором, який написав Requests з імплементуванням бібліотеки Gevent, яка дозволяє виконувати задачі, які потребують одночасної обробки даних і роботи з мережею. 
+=== urllib ===
+urllib – Python-бібліотека для обробки URL-адрес. Для роботи з URL urllib збирає декілька модулів, наприклад:
+:* urllib.request для відкриття і читання даних
+:* urllib.parse для парсингу URL-адрес
+:* urllib.error для обробки помилок
+Urllib використовує функцію urlopen, яка дозволяє обробляти URL-адреси використовуючи різні протоколи.
 
 Requests – Python-бібліотека, яка дозволяє надсилати органічні grass-fed HTTP/1.1-запити без необхідності вручну додавати рядки запитів до URL-адрес або формувати POST-дані. HTTP-з'єднання є повністю автоматичне, завдяки бібліотеці urllib3.
 === BeautifulSoup ===
@@ -105,3 +109,37 @@ BeautifulSoup надає прості методи для навігації, п
 BeautifulSoup автоматично перетворює вхідні документи на Unicode, а вихідні документи на UTF-8 за рахунок автоматичного визначення кодування документа.
 
 BeautifulSoup створений поверх популярних парсерів, таких як lxml і html5lib, що дозволяє різні підходи до вирішення проблеми.
+
+Приклад використання бібліотек:
+ import pandas as pd
+ from bs4 import BeautifulSoup
+ from urllib.request import urlopen
+ url = "https://aviation-safety.net/database/dblist.php?Year=2019"
+ page = urlopen(url)
+ soup = BeautifulSoup(page.read(), 'html.parser')
+ print(pd.read_html(str(soup.table)))
+Вивід:
+ [           date                                 type  ... pic cat
+ 0   12-JAN-2019       Canadair CL-600 Challenger 601  ... NaN  A2
+ 1   14-JAN-2019                      Boeing 707-3J9C  ... NaN  A1
+ 2   16-JAN-2019            Cessna 208B Grand Caravan  ... NaN  A2
+ 3   21-JAN-2019                        AMI DC-3-65TP  ... NaN  A1
+ 4   21-JAN-2019                  Boeing 737-330 (QC)  ... NaN  A2
+ 5   22-JAN-2019                  Boeing 737-8LJ (WL)  ... NaN  H2
+ 6   23-JAN-2019                     DHC-8-102 Dash 8  ... NaN  A2
+ 7   26-JAN-2019                      Airbus A321-231  ... NaN  O2
+ 8   28-JAN-2019                           ATR-72-500  ... NaN  A2
+ 9   29-JAN-2019            Beech B200 Super King Air  ... NaN  A1
+ 10  30-JAN-2019             Beech 200 Super King Air  ... NaN  A1
+ 11  04-FEB-2019                       Boeing 737-300  ... NaN  H2
+ 12  08-FEB-2019             Convair C-131B Samaritan  ... NaN  A1
+ 13  08-FEB-2019                     Airbus A321-251N  ... NaN  A2
+ 14  09-FEB-2019  Embraer ERJ-190AR (ERJ-190-100 IGW)  ... NaN  O2
+ 15  09-FEB-2019  Embraer ERJ-190AR (ERJ-190-100 IGW)  ... NaN  O2
+ 16  23-FEB-2019          Boeing 767-375ER (BCF) (WL)  ... NaN  A1
+ 17  24-FEB-2019                  Boeing 737-8E9 (WL)  ... NaN  H2
+ 18  26-FEB-2019               Gulfstream G200 Galaxy  ... NaN  A1
+ 19  01-MAR-2019                      Airbus A320-214  ... NaN  A2
+ 20  04-MAR-2019                    Embraer ERJ-145XR  ... NaN  A2
+ 21  09-MAR-2019                         Douglas DC-3  ... NaN  A1
+ [22 rows x 9 columns]]
